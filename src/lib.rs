@@ -162,7 +162,11 @@ pub fn digest(snap: &SnapView) -> String {
 /// The presented snap must hash to the cited digest. A Rate claim against
 /// digest A, presented with snap B, refuses. Success has no rate field.
 pub fn cite(cited: &str, snap: &SnapView, kind: ClaimKind) -> Result<CitePass, ReceiptError> {
-    if cited.len() != 64 || !cited.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')) {
+    if cited.len() != 64
+        || !cited
+            .bytes()
+            .all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+    {
         return Err(ReceiptError::BadDigest);
     }
     let found = digest(snap);

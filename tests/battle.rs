@@ -86,10 +86,7 @@ fn unknown_memory_is_not_zero() {
 
 #[test]
 fn crate_does_not_kill_holders() {
-    assert_eq!(
-        kill_holders(),
-        Err("snap-receipt does not kill holders")
-    );
+    assert_eq!(kill_holders(), Err("snap-receipt does not kill holders"));
 }
 
 #[test]
@@ -105,5 +102,7 @@ fn bad_digest_refuses() {
 fn digest_is_64_lowercase_hex() {
     let digest = digest(&holders(&[(2578, "queue")]));
     assert_eq!(digest.len(), 64);
-    assert!(digest.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')));
+    assert!(digest
+        .bytes()
+        .all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')));
 }

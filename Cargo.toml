@@ -1,0 +1,21 @@
+[package]
+name = "snap-receipt"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+license = "MIT OR Apache-2.0"
+description = "Hash a canonical occupancy-snap snapshot and refuse a later exclusive or rate claim whose digest does not match."
+readme = "README.md"
+repository = "https://github.com/SuperInstance/snap-receipt"
+homepage = "https://github.com/SuperInstance/snap-receipt"
+keywords = ["receipt", "occupancy", "digest"]
+categories = ["development-tools"]
+
+[lib]
+name = "snap_receipt"
+path = "src/lib.rs"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
